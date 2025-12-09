@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Generator - Demo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      color: white;
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2.5rem;
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .demo-card {
+      background: white;
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .demo-card h2 {
+      margin-bottom: 1rem;
+      color: #333;
+      font-size: 1.5rem;
+    }
+
+    .demo-card p {
+      color: #666;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .controls {
+      background: #f8f9fa;
+      padding: 1.5rem;
+      border-radius: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .control-group {
+      margin-bottom: 1rem;
+    }
+
+    .control-group:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #333;
+      font-weight: 500;
+      font-size: 0.875rem;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="color"],
+    select {
+      width: 100%;
+      padding: 0.5rem;
+      border: 1px solid #ddd;
+      border-radius: 0.375rem;
+      font-size: 0.875rem;
+    }
+
+    input[type="color"] {
+      height: 40px;
+      cursor: pointer;
+    }
+
+    input[type="checkbox"] {
+      margin-right: 0.5rem;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+    }
+
+    .info-box {
+      background: #e3f2fd;
+      border-left: 4px solid #2196f3;
+      padding: 1rem;
+      margin-top: 1rem;
+      border-radius: 0.25rem;
+    }
+
+    .info-box p {
+      margin: 0;
+      color: #1976d2;
+      font-size: 0.875rem;
+    }
+
+    .code-example {
+      background: #282c34;
+      color: #abb2bf;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      overflow-x: auto;
+      margin-top: 1rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.875rem;
+    }
+
+    .code-example pre {
+      margin: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>🎯 QR Generator Library - Demo</h1>
+
+    <div class="demo-grid">
+      <!-- Demo 1: Básico -->
+      <div class="demo-card">
+        <h2>📱 QR Básico</h2>
+        <p>Código QR simple con URL personalizable</p>
+        <div id="demo1"></div>
+        <div class="info-box">
+          <p>Este es el uso más básico del componente. Solo necesitas proporcionar una URL.</p>
+        </div>
+        <div class="code-example">
+          <pre>&lt;QRCodeGenerator 
+  url="https://example.com" 
+/&gt;</pre>
+        </div>
+      </div>
+
+      <!-- Demo 2: Con Logo -->
+      <div class="demo-card">
+        <h2>🎨 QR con Logo</h2>
+        <p>Código QR con logo personalizado en el centro</p>
+        <div id="demo2"></div>
+        <div class="info-box">
+          <p>Puedes agregar un logo en el centro del QR para hacerlo más distintivo.</p>
+        </div>
+        <div class="code-example">
+          <pre>&lt;QRCodeGenerator 
+  url="https://example.com"
+  logoPath="/logo.png"
+  logoSize={25}
+/&gt;</pre>
+        </div>
+      </div>
+
+      <!-- Demo 3: Personalizable -->
+      <div class="demo-card">
+        <h2>⚙️ QR Personalizable</h2>
+        <p>Personaliza colores, tamaño y más</p>
+
+        <div class="controls">
+          <div class="control-group">
+            <label>URL:</label>
+            <input type="text" id="customUrl" value="https://github.com" />
+          </div>
+
+          <div class="control-group">
+            <label>Tamaño:</label>
+            <input type="number" id="customSize" value="400" min="200" max="800" />
+          </div>
+
+          <div class="control-group">
+            <label>Color QR:</label>
+            <input type="color" id="customQrColor" value="#000000" />
+          </div>
+
+          <div class="control-group">
+            <label>Color Fondo:</label>
+            <input type="color" id="customBgColor" value="#ffffff" />
+          </div>
+
+          <div class="control-group">
+            <label>Nivel de Corrección:</label>
+            <select id="customErrorLevel">
+              <option value="L">L (7%)</option>
+              <option value="M">M (15%)</option>
+              <option value="Q">Q (25%)</option>
+              <option value="H" selected>H (30%)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="demo3"></div>
+
+        <div class="info-box">
+          <p>Experimenta con diferentes configuraciones para crear QR únicos.</p>
+        </div>
+      </div>
+
+      <!-- Demo 4: Con Callbacks -->
+      <div class="demo-card">
+        <h2>🔔 QR con Eventos</h2>
+        <p>Escucha eventos durante la generación</p>
+        <div id="demo4"></div>
+        <div id="events-log" style="
+          background: #f5f5f5;
+          padding: 1rem;
+          border-radius: 0.5rem;
+          margin-top: 1rem;
+          max-height: 200px;
+          overflow-y: auto;
+          font-family: monospace;
+          font-size: 0.75rem;
+        "></div>
+        <div class="code-example">
+          <pre>&lt;QRCodeGenerator 
+  url="https://example.com"
+  callbacks={{
+    onGenerate: (canvas) => 
+      console.log('Generado!'),
+    onError: (error) => 
+      console.error(error),
+    onLoadStart: () => 
+      console.log('Iniciando...'),
+    onLoadEnd: () => 
+      console.log('Finalizado!')
+  }}
+/&gt;</pre>
+        </div>
+      </div>
+
+      <!-- Demo 5: Sin validación -->
+      <div class="demo-card">
+        <h2>🚀 QR Texto Simple</h2>
+        <p>Genera QR de cualquier texto (sin validación de URL)</p>
+        <div class="controls">
+          <div class="control-group">
+            <label>Texto:</label>
+            <input type="text" id="simpleText" value="Hola Mundo!" />
+          </div>
+        </div>
+        <div id="demo5"></div>
+        <div class="info-box">
+          <p>Desactiva la validación para generar QR de cualquier texto.</p>
+        </div>
+        <div class="code-example">
+          <pre>&lt;QRCodeGenerator 
+  url="Cualquier texto"
+  validateUrl={false}
+/&gt;</pre>
+        </div>
+      </div>
+
+      <!-- Demo 6: Custom Buttons -->
+      <div class="demo-card">
+        <h2>🎯 QR con Botones Custom</h2>
+        <p>Personaliza los textos de los botones</p>
+        <div id="demo6"></div>
+        <div class="code-example">
+          <pre>&lt;QRCodeGenerator 
+  url="https://example.com"
+  downloadButtonText="⬇️ Guardar"
+  copyButtonText="📋 Copiar"
+/&gt;</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-card">
+      <h2>🎨 Botones Personalizados</h2>
+      <p>Pasa tus propios componentes como botones</p>
+      <div id="demo8"></div>
+      <div class="code-example">
+        <pre>&lt;QRCodeGenerator 
+  url="https://example.com"
+  downloadButton={&lt;CustomButton /&gt;}
+  copyButton={&lt;CustomButton /&gt;}
+/&gt;</pre>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/example/main.tsx"></script>
+</body>
+
+</html>
